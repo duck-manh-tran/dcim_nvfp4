@@ -1,6 +1,6 @@
 `timescale 1ns/1ps
 
-module dcim_mac #(
+module dcim_acc #(
     parameter integer PSUM_W = 12,
     parameter integer ACC_W  = 20
 ) (

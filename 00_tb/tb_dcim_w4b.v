@@ -1,6 +1,6 @@
 `timescale 1ns/1ps
 
-module tb_cim_4b;
+module tb_dcim_w4b;
 
     reg        wl;
     reg        in;
@@ -14,7 +14,7 @@ module tb_cim_4b;
     reg  [3:0] exp_prod;
 
     // Instantiate DUT
-    cim_4b dut (
+    dcim_w4b dut (
         .wl        (wl),
         .in        (in),
         .weight    (weight),
@@ -29,12 +29,12 @@ module tb_cim_4b;
             wl     = 1'b0;
             in     = 1'b0;
             weight = w_val;
-            #5;
+            #1;
 
             wl     = 1'b1; // Open WL to write weight
-            #5;
+            #1;
             wl     = 1'b0; // Close WL to hold stored value
-            #5;
+            #1;
 
             exp_w = w_val;
             if (w_mem_val !== exp_w) begin
@@ -53,7 +53,7 @@ module tb_cim_4b;
         input in_val;
         begin
             in = in_val;
-            #5;
+            #1;
             exp_prod = ~((~w_mem_val) | {4{~in_val}}); // Equivalent to w_mem_val & {4{in_val}}
 
             if (prod !== exp_prod) begin
@@ -68,8 +68,8 @@ module tb_cim_4b;
     endtask
 
     initial begin
-        $dumpfile("tb_cim_4b.vcd");
-        $dumpvars(0, tb_cim_4b);
+        $dumpfile("tb_dcim_w4b.vcd");
+        $dumpvars(0, tb_dcim_w4b);
 
         err_cnt = 0;
         wl      = 1'b0;

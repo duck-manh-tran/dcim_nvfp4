@@ -1,6 +1,6 @@
 `timescale 1ns/1ps
 
-module cim_4b #(
+module dcim_w4b #(
     parameter T_NOR_R = 0.030,
     parameter T_NOR_F = 0.020,
     parameter T_INV_R = 0.015,

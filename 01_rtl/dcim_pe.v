@@ -25,10 +25,10 @@ module dcim_pe #(
         .part_out(part_sum)
     );
 
-    dcim_mac #(
+    dcim_acc #(
         .PSUM_W(PSUM_W),
         .ACC_W(ACC_W)
-    ) u_dcim_mac (
+    ) u_dcim_acc (
         .clk(clk),
         .rst_n(rst_n),
         .clear(clear),
